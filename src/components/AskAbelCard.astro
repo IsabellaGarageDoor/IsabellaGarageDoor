@@ -386,7 +386,7 @@ const suggestions = [
       addMessage(text, 'user');
       history.push({ role: 'user', text });
       input.value = '';
-      const typing = addMessage('AskAbel is typing…', 'typing');
+      const typing = addMessage('Abel is typing…', 'typing');
 
       try {
         const res = await fetch(ENDPOINT, {
