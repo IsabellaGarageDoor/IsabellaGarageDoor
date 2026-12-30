@@ -1,0 +1,22 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import InstallationAgreementForm from '../../components/InstallationAgreementForm.jsx';
+import ServiceAgreementContent from '../../components/installation-agreement-component.md';
+
+// Not passed to the layout: the page <title> has always been the site default.
+const title = "Service Agreement - Isabella Garage Door";
+---
+
+<LegalLayout>
+  <ServiceAgreementContent />
+
+  <section slot="after" class="agreement-form">
+    <InstallationAgreementForm client:visible />
+  </section>
+</LegalLayout>
+
+<style>
+  .agreement-form {
+    margin-top: var(--space-10);
+  }
+</style>

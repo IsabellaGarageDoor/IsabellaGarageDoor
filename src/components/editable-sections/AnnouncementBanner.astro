@@ -4,6 +4,10 @@
 const isVisibleGeneralClosed = false;
 const isVisibleVacation = false;
 const isVisibleBooking = false;
+const isVisibleNewDoor = false;
+
+// New Door Image - Remove When Deleting Banner
+import newDoorImg from '../../assets/images/core-services-new-installation.webp';
 ---
 
 <!-- GENERAL BANNERS -->
@@ -49,6 +53,44 @@ const isVisibleBooking = false;
     </div>
   </section>
 )}
+
+
+
+<!-- NEW DOOR INSTALLATION -->
+
+<!-- New Door Installation Promo Banner -->
+
+{isVisibleNewDoor && (
+<section class="new-door-banner-wrap" aria-label="New Garage Door Installation">
+  <a href="/services/new-door-installation" class="new-door-banner">
+    <div class="new-door-banner__media">
+      <!-- Swap src with your own installed-door photo -->
+      <img
+        src={newDoorImg.src}
+        alt="Freshly installed modern residential garage door by Isabella Garage Door"
+        loading="lazy"
+      />
+      <div class="new-door-banner__overlay" aria-hidden="true"></div>
+    </div>
+
+    <div class="new-door-banner__content">
+      <span class="new-door-badge">NEW SERVICE</span>
+      <h2 class="new-door-title">
+        Now Installing New Residential Garage Doors
+      </h2>
+      <p class="new-door-copy">
+        Upgrade your home’s curb appeal with honest, no-pressure guidance,
+        free on-site measurements, and upfront quotes across Central Michigan.
+      </p>
+      <span class="new-door-cta">
+        Explore New Doors <span class="new-door-arrow" aria-hidden="true">→</span>
+      </span>
+    </div>
+  </a>
+</section>
+)}
+
+
 
 <!-- Stop Editing Here -->
 
@@ -132,5 +174,175 @@ Don’t wait — secure your spot today.
         text-align: left;
       }
     }
+
+
+
+
+
+
+/* NEW DOOR - Delete the following when you remove new door promo on website. around june 2027 */
+.new-door-banner-wrap {
+    max-width: 1180px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .new-door-banner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    background-color: #1a334f;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(26, 51, 79, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .new-door-banner:hover,
+  .new-door-banner:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px rgba(26, 51, 79, 0.26);
+    outline: 2px solid #b27d57;
+    outline-offset: 3px;
+  }
+
+  /* Text Column */
+  .new-door-banner__content {
+    order: 1;
+    padding: 2.5rem 2.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.9rem;
+    z-index: 2;
+  }
+
+  .new-door-badge {
+    align-self: flex-start;
+    background-color: #b27d57;
+    color: #ffffff;
+    font-family: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  .new-door-title {
+    margin: 0;
+    font-family: "Lora", Georgia, serif;
+    font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  .new-door-copy {
+    margin: 0;
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 48ch;
+  }
+
+  .new-door-cta {
+    margin-top: 0.4rem;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: rgba(178, 125, 87, 0.18);
+    border: 1px solid #b27d57;
+    padding: 0.65rem 1.2rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .new-door-banner:hover .new-door-cta,
+  .new-door-banner:focus-visible .new-door-cta {
+    background-color: #b27d57;
+    border-color: #b27d57;
+  }
+
+  .new-door-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .new-door-banner:hover .new-door-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Image Column */
+  .new-door-banner__media {
+    order: 2;
+    position: relative;
+    min-height: 260px;
+    overflow: hidden;
+  }
+
+  .new-door-banner__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+  }
+
+  .new-door-banner:hover .new-door-banner__media img {
+    transform: scale(1.04);
+  }
+
+  /* Subtle left fade so photo blends into the navy panel */
+  .new-door-banner__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      #1a334f 0%,
+      rgba(26, 51, 79, 0.25) 30%,
+      rgba(26, 51, 79, 0) 65%
+    );
+    pointer-events: none;
+  }
+
+  /* Mobile layout */
+  @media (max-width: 780px) {
+    .new-door-banner {
+      grid-template-columns: 1fr;
+    }
+
+    .new-door-banner__media {
+      order: 1;
+      min-height: 210px;
+    }
+
+    .new-door-banner__overlay {
+      background: linear-gradient(
+        to top,
+        #1a334f 0%,
+        rgba(26, 51, 79, 0.15) 45%,
+        rgba(26, 51, 79, 0) 100%
+      );
+    }
+
+    .new-door-banner__content {
+      order: 2;
+      padding: 1.75rem 1.5rem 2rem;
+    }
+  }
+
+
+
 
 </style>

@@ -27,6 +27,7 @@ export const tools = [
 export const serviceCardImages: Record<string, string> = {
   spring: '/photos/springnew.avif',
   wrench: '/photos/core-services-door-repair.avif',
+  operator: '/photos/photos/new-opener-technician-installation.avif',
   opener: '/photos/core-services-opener.avif',
   door: '/photos/core-services-new-installation.avif',
   shield: '/photos/maintenance-plan-garage-door.avif',

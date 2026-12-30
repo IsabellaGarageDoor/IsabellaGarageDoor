@@ -17,10 +17,11 @@ export const mainNav: NavItem[] = [
   {
     label: 'Services',
     children: [
+      { label: 'New Door Installation', href: '/services/new-door-installation' },
+      { label: 'New Opener Installation', href: '/services/new-opener-installation' },
       { label: 'Broken Springs', href: '/services/broken-springs' },
       { label: 'Door Repair', href: '/services/door-repair' },
       { label: 'Opener Repair', href: '/services/opener-repair' },
-      { label: 'New Opener Installation', href: '/services/new-opener-installation' },
       { label: 'Maintenance', href: '/services/maintenance' },
       { label: 'All Services', href: '/services/services' },
     ],

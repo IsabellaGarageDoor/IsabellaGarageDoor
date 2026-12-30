@@ -1,5 +1,5 @@
 ---
-title: "garage-door-wont-open-properly-a-bowed-panel-and-a-missing-strut-could-be-why"
+title: "Garage Door Won't Open Properly? A Bowed Panel and a Missing Strut Could Be Why"
 description: "Sometimes the door still sticks, jams, or won't come down. In cases like that, it could be a panel that has bowed over time and no longer holds its shape."
 pubDate: "2026-12-01"
 slug: "garage-door-wont-open-properly-a-bowed-panel-and-a-missing-strut-could-be-why"

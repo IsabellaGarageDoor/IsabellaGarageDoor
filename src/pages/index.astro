@@ -25,6 +25,14 @@ const title = 'Isabella Garage Door | Garage Door Service in Central Michigan';
 const description = 'Professional garage door repair and replacement in Central Michigan. Honest service, fast response, and quality you can trust.';
 
 const services: (ServiceCard & { hidden?: boolean })[] = [
+  // hide or unhide with true or false
+  {
+    title: 'New Door Installation',
+    text: 'We help you choose the right door and install it with craftsmanship and care — no mess left behind.',
+    href: '/services/new-door-installation',
+    image: serviceCardImages.door,
+    hidden: false,
+  },
   {
     title: 'Broken Spring Replacement',
     text: 'The most common garage door failure. Springs snap with a loud bang and leave your door stuck.',
@@ -32,25 +40,24 @@ const services: (ServiceCard & { hidden?: boolean })[] = [
     image: serviceCardImages.spring,
   },
   {
+    title: 'Opener Installation',
+    text: 'Upgrade your garage with a new opener. We handle installation, setup, programming, and safety checks.',
+    href: '/services/new-opener-installation',
+    image: serviceCardImages.operator,
+  },
+  {
+    title: 'Opener Repair',
+    text: 'Opener not working properly? We diagnose problems with motors, remotes, sensors, and other components.',
+    href: '/services/opener-repair',
+    image: serviceCardImages.opener,
+  },
+  {
     title: 'General Door Repair',
     text: 'Fixing broken cables, misaligned tracks, worn-out rollers, and more — fast, clean, and dependable.',
     href: '/services/door-repair',
     image: serviceCardImages.wrench,
   },
-  {
-    title: 'Opener Repair &amp; Installation',
-    text: 'Need a new opener? Troubleshooting a glitchy remote? We work with all major brands and smart systems.',
-    href: '/services/opener-repair',
-    image: serviceCardImages.opener,
-  },
-  // Un-hide these when licensed
-  {
-    title: 'New Door Installation',
-    text: 'We help you choose the right door and install it with craftsmanship and care — no mess left behind.',
-    href: '/services/new-door-installation',
-    image: serviceCardImages.door,
-    hidden: true,
-  },
+  // Un-hide these when its time
   {
     title: 'Agricultural &amp; Pole Barn Doors',
     text: 'We work on more than just residential garages. Pole barns, shop doors, agricultural buildings too.',
@@ -126,7 +133,7 @@ const faqs: FaqItem[] = [
   </Fragment>
 
   <HomeHero
-    title="Central Michigan's Trusted Garage Door Repair"
+    title="Central Michigan's Trusted Garage Door Service"
     description="Fast, reliable service to get your day back on track."
     bullets={['Locally Owned &amp; Family Operated', 'Upfront Pricing — No Surprises', 'Work Backed by a 1-Year Warranty']}
   >

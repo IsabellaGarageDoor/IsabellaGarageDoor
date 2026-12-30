@@ -1,11 +1,14 @@
 ---
 // Garage Door Repair Mt. Pleasant MI page. This page's own text lives here; the shared layout is layouts/ServicePage.astro.
+// PHOTOS: set each `img` (or the slider's before/after) to fill a slot. Search "Photo to add" to find empty ones.
 import ServicePage, { type ServicePageContent } from '../../layouts/ServicePage.astro';
 import ServiceSection from '../../components/services/ServiceSection.astro';
 import ServiceHighlights from '../../components/services/ServiceHighlights.astro';
 import ToolPromo from '../../components/services/ToolPromo.astro';
+import BeforeAfterSlider from '../../components/BeforeAfterSlider.astro';
+import Icon from '../../components/ui/Icon.astro';
 
-const title = "Garage Door Repair Mt. Pleasant MI | Isabella Garage Door";
+const title = "Garage Door Repair | Isabella Garage Door";
 const description = "Expert garage door repair in Mt. Pleasant, Alma, and Clare. From broken springs to off-track doors, we fix it all with honest service and same-day availability. Call 989-572-0303.";
 
 const repairSchema = {
@@ -71,19 +74,105 @@ const repairSchema = {
   }
 };
 
+// ---------- Page copy and photo slots ----------
+
+const problems = [
+  {
+    name: "Off-track or crooked",
+    body: "Hanging at an angle, jammed, or out of the tracks. Don't run it until it's repaired.",
+    img: "/photos/photos/door-repair-off-track-door.avif",
+    alt: "Garage door hanging crooked and off its track",
+    ph: "Crooked or off-track door.",
+  },
+  {
+    name: "Broken or frayed cables",
+    body: "Visible damage, cables coiled up, or hanging loose.",
+    img: "/photos/photos/door-repair-cable-off-weidman-michigan.avif",
+    alt: "Frayed garage door lift cable",
+    ph: "Close-up of a frayed or broken cable.",
+  },
+  {
+    name: "Worn rollers or hinges",
+    body: "Rough or jerky movement, with grinding or squealing.",
+    img: "/photos/photos/door-repair-damaged-hinge.avif",
+    alt: "Worn garage door roller and hinge",
+    ph: "Close-up of a worn roller or hinge.",
+  },
+  {
+    name: "Damaged panels",
+    body: "Dented, cracked, or broken sections that affect looks or function.",
+    img: "/photos/photos/door-repair-damaged-panel.avif",
+    alt: "Dented garage door panel",
+    ph: "Dented or cracked door panel.",
+  },
+];
+
+const otherProblems = [
+  "Stuck halfway",
+  "Won't respond to the remote",
+  "Opens but won't close",
+  "Reverses immediately",
+  "Sensor lights blinking",
+  "Bent or damaged tracks",
+  "Grinding, banging, or rattling",
+  "Slams or closes too fast",
+];
+
+const steps = [
+  {
+    n: "01",
+    title: "Call or text us",
+    body: "Tell us what the door is doing. We offer same-day service when available.",
+    img: "/photos/photos/door-repair-calling.avif",
+    alt: "Homeowner calling about a garage door repair",
+    ph: "A homeowner calling or texting about the door.",
+  },
+  {
+    n: "02",
+    title: "We find the real problem",
+    body: "We diagnose the root cause, explain it in plain English, and give you the price before any work starts.",
+    img: "/photos/photos/door-repair-explaining.avif",
+    alt: "Technician inspecting a garage door track",
+    ph: "Inspecting the track, rollers, or cables.",
+  },
+  {
+    n: "03",
+    title: "We fix and test",
+    body: "We make the repair, then test and balance the whole system before we leave.",
+    img: "/photos/photos/door-repair-testing.avif",
+    alt: "Technician testing a repaired garage door",
+    ph: "The repaired door being tested.",
+  },
+];
+
+const risks = [
+  { label: "Safety:", text: "A malfunctioning door can fall unexpectedly and cause injury or damage." },
+  { label: "Bigger failures:", text: "Worn rollers and loose hardware lead to bent tracks and broken springs." },
+  { label: "Higher costs:", text: "Delaying a $150 roller replacement can lead to a $400 track repair." },
+  { label: "Opener strain:", text: "Running a damaged door shortens your opener's life." },
+  { label: "Security:", text: "A door that won't close leaves your home and belongings exposed." },
+];
+
+const riskPhoto = {
+  img: "/photos/technician-repairing-a-garage-door.webp",
+  alt: "Technician repairing a garage door",
+  ph: "Technician at work on a repair.",
+};
+
 const content: Omit<ServicePageContent, 'schema'> = {
   title: title,
   description: description,
   crumb: {
-    name: "Garage Door Repair Mt. Pleasant MI",
+    name: "Garage Door Repair",
     href: "/services/door-repair"
   },
   hero: {
-    title: "Garage Door Repair in Mt. Pleasant &amp; Central Michigan",
+    title: "Garage Door Repair",
     image: "/photos/crooked-garage-door-alma-michigan.avif",
     imageAlt: "Professional garage door repair service in Mt. Pleasant, Michigan",
     paragraphs: [
-      "Your garage door is stuck, making terrible noises, or won't close all the way. You need it fixed—fast, and done right. Isabella Garage Door provides expert repair service throughout Mt. Pleasant, Alma, Clare, and all of Central Michigan. Most repairs completed same-day."
+      "Stuck, noisy, crooked, or won't close all the way? You need it fixed fast, and done right.",
+      "Isabella Garage Door repairs garage doors across Mt. Pleasant, Alma, Clare, and all of Central Michigan, with same-day service when available."
     ],
     callout: "<strong>Door won't open and your car is stuck inside?</strong> Call or text us now for emergency service.",
     smsHref: "sms:+19895720303?&body=Hi%2C%20I%20need%20help%20with%20a%20garage%20door%20repair."
@@ -139,24 +228,414 @@ const content: Omit<ServicePageContent, 'schema'> = {
 ---
 
 <ServicePage {...content} schema={[repairSchema]}>
-  <ServiceSection heading={"Expert Repairs You Can Trust"} image="/photos/photo-eye-replacement.webp" imageAlt="Garage door sensor repair and replacement">
-    <p> From broken springs and frayed cables to bent tracks and worn rollers, we've seen (and fixed) it all. Our repairs restore your door's safety, reliability, and smooth operation—without the runaround or upselling. </p>
-    <p> We diagnose the root cause, explain what's wrong in plain English, and fix it right the first time. Every repair includes full system testing and balancing before we leave. </p>
+
+  <!-- 1. Intro -->
+  <ServiceSection
+    heading="Expert Repairs You Can Trust"
+    eyebrow="Door Repair"
+    image="/photos/thumbnails/garage-door-bottom-seals-types-replacement-and-tips.webp"
+    imageAlt="Garage door sensor repair and replacement"
+  >
+    <p>From frayed cables and bent tracks to worn rollers and broken springs, we've seen it and fixed it. We restore your door's safety and smooth operation, without the runaround.</p>
+    <p>We find the root cause, explain it in plain English, and fix it right the first time.</p>
   </ServiceSection>
 
-  <ServiceSection heading={"Common Garage Door Problems We Fix"} tone="sand">
-    <ul><li><strong>Door won't open or close</strong> — stuck halfway, won't respond to remote, or opens but won't close</li><li><strong>Off-track or crooked door</strong> — door hanging at an angle, jammed, or completely off the tracks</li><li><strong>Loud noises</strong> — grinding, squealing, banging, or rattling sounds during operation</li><li><strong>Broken or frayed cables</strong> — visible cable damage, coiled up, or hanging loose</li><li><strong>Worn rollers or hinges</strong> — door moves rough, jerks during operation, or makes grinding noise</li><li><strong>Bent or damaged tracks</strong> — door sticks in spots, won't close fully, or jumps off track</li><li><strong>Door closes too fast or slams</strong> — sign of broken spring (dangerous—don't use it)</li><li><strong>Sensor issues</strong> — door reverses immediately, won't close at all, or sensor lights blinking</li><li><strong>Damaged panels</strong> — dented, cracked, or broken door sections affecting appearance or function</li></ul>
-    <p><strong>Not sure what's wrong?</strong> From mystery squeaks to complete breakdowns, our technicians arrive to fix any issue. <a href="/contact">Book Your Repair</a> now. </p>
-  </ServiceSection>
+  <!-- 2. Highlights -->
+  <section class="section section--navy" aria-label="Repair highlights">
+    <div class="container">
+      <ul class="nd-stats__grid reveal">
+        <li>
+          <span class="nd-stats__num">Same day</span>
+          <p>Service when available across Mt. Pleasant, Alma, and Clare.</p>
+        </li>
+        <li>
+          <span class="nd-stats__num">45–60 min</span>
+          <p>Typical time for an off-track door repair.</p>
+        </li>
+        <li>
+          <span class="nd-stats__num">Upfront</span>
+          <p>A clear price before any work starts. No surprises.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-  <ServiceSection heading={"Why Act Quickly on Garage Door Repairs"}>
-    <p> We get it—garage door repairs aren't fun, and it's tempting to put them off. But ignoring problems leads to bigger (and more expensive) issues down the road: </p>
-    <ul><li><strong>Safety risk:</strong> A malfunctioning door can fall unexpectedly, causing injury or property damage</li><li><strong>Worse damage:</strong> Small problems (worn rollers, loose hardware) cause bigger failures (bent tracks, broken springs)</li><li><strong>Higher repair costs:</strong> Delaying a $150 roller replacement can lead to a $400 track repair</li><li><strong>Opener damage:</strong> Operating a door with broken parts strains your opener motor, shortening its lifespan</li><li><strong>Security risk:</strong> A door that won't close leaves your home and belongings vulnerable</li></ul>
-    <p><strong>Bottom line:</strong> If your door is acting up, get it checked. Early repairs are faster, cheaper, and safer. </p>
-    <p><a href="/homeowner-tools/easy-estimate#estimate-form" class="btn btn--primary">Get Instant Repair Estimate</a></p>
-  </ServiceSection>
+  <!-- 3. Before & after -->
+  <section class="section" aria-labelledby="before-after-heading">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">See the difference</span>
+        <h2 id="before-after-heading">Stuck and crooked. Back on track.</h2>
+      </header>
+      <BeforeAfterSlider
+        before="/photos/photos/door-repair-off-track-door-before.avif"
+        after="/photos/photos/door-repair-off-track-door-after.avif"
+        beforeAlt="Crooked garage door before repair"
+        afterAlt="Same garage door level and working after repair"
+        beforeLabel="Before repair"
+        afterLabel="After repair"
+        start={50}
+        aspect="16 / 9"
+      />
+    </div>
+  </section>
 
-  <ServiceHighlights heading={"What Makes Our Repairs Different"} items={[{"title":"We Fix the Root Cause, Not Just Symptoms","body":"<p> We diagnose the underlying issue so it doesn't break again next month. </p>"},{"title":"Quality Parts, Not Cheap Replacements","body":"<p> We use commercial-grade hardware designed to last—not the cheapest option that'll fail in six months. </p>"},{"title":"Transparent Pricing","body":"<p> We tell you exactly what's wrong and what it'll cost before starting work. No surprises, no hidden fees. </p>"},{"title":"We Respect Your Home","body":"<p> We show up on time, work clean, and treat your property like it's our own. Simple as that. </p>"},{"title":"Same-Day Service","body":"<p> We know you need your garage. Most Mt. Pleasant area calls get same-day service when available. </p>"}]} tone="sand" />
+  <!-- 4. Problems we fix -->
+  <section class="section section--sand" aria-labelledby="problems-heading">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">What we fix</span>
+        <h2 id="problems-heading">Common garage door problems</h2>
+      </header>
+      <div class="nd-types">
+        {problems.map((problem) => (
+          <article class="card nd-type reveal">
+            {problem.img ? (
+              <img class="nd-img" src={problem.img} alt={problem.alt} loading="lazy" />
+            ) : (
+              <div class="nd-ph"><strong>Photo to add</strong>{problem.ph}</div>
+            )}
+            <div class="nd-type__body">
+              <h3>{problem.name}</h3>
+              <p>{problem.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <h3 class="nd-subhead">We also fix</h3>
+      <ul class="nd-chips reveal">
+        {otherProblems.map((item) => (
+          <li class="chip">{item}</li>
+        ))}
+      </ul>
+      <p class="nd-bottomline reveal">A door that slams shut can mean a <a href="/services/broken-springs">broken spring</a>. That's dangerous, so don't use it. Not sure what's wrong? <a href="/contact">Book your repair</a> and we'll find it.</p>
+    </div>
+  </section>
 
-  <ToolPromo image="/photos/doordiagnosis-logo.webp" imageAlt="DoorDiagnosis garage door troubleshooting tool" heading={"Not Sure What's Wrong With Your Door?"} text={"Our free DoorDiagnosis™ tool helps you identify common garage door problems in under 60 seconds. Answer a few quick questions and we'll tell you what's likely broken and whether you need a professional repair."} href="/homeowner-tools/door-diagnosis#troubleshooting" label="Diagnose My Door Now" />
+  <!-- 5. Steps -->
+  <section class="section section--white" aria-labelledby="steps-heading">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2 id="steps-heading">Three steps to a working door</h2>
+      </header>
+      <ol class="nd-steps">
+        {steps.map((step) => (
+          <li class="nd-step reveal">
+            {step.img ? (
+              <img class="nd-img" src={step.img} alt={step.alt} loading="lazy" />
+            ) : (
+              <div class="nd-ph"><strong>Photo to add</strong>{step.ph}</div>
+            )}
+            <span class="nd-step__num">{step.n}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. Why act quickly -->
+  <section class="section" aria-labelledby="risks-heading">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <span class="eyebrow">Don't wait</span>
+          <h2 id="risks-heading">Small problems get expensive</h2>
+          <ul class="check-list nd-checks">
+            {risks.map((risk) => (
+              <li><span><strong>{risk.label}</strong> {risk.text}</span></li>
+            ))}
+          </ul>
+          <div class="nd-cta-row">
+            <a href="/booking#book-online" class="btn btn--primary">Schedule Repair</a>
+            <a href="/homeowner-tools/easy-estimate#estimate-form" class="btn btn--outline">Get Instant Repair Estimate</a>
+          </div>
+        </div>
+        <div class="reveal">
+          {riskPhoto.img ? (
+            <img class="nd-img" src={riskPhoto.img} alt={riskPhoto.alt} loading="lazy" />
+          ) : (
+            <div class="nd-ph"><strong>Photo to add</strong>{riskPhoto.ph}</div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Standards -->
+  <ServiceHighlights
+    heading="The standards behind every repair"
+    eyebrow="Our standards"
+    tone="sand"
+    items={[
+      {
+        title: "We fix the root cause",
+        body: "<p>We diagnose the underlying issue so it doesn't break again next month.</p>",
+        icon: "tools",
+      },
+      {
+        title: "Commercial-grade parts",
+        body: "<p>We use hardware that's designed to last.</p>",
+        icon: "gauge",
+      },
+      {
+        title: "Transparent pricing",
+        body: "<p>We tell you what's wrong and what it'll cost before starting work. No surprises, no hidden fees.</p>",
+        icon: "handshake",
+      },
+      {
+        title: "We respect your home",
+        body: "<p>We show up on time, work clean, and treat your property like it's our own.</p>",
+        icon: "sparkles",
+      },
+    ]}
+  />
+
+  <!-- 8. Pull quote -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="highlight reveal">
+        <Icon name="tools" class="highlight__icon" size="2rem" />
+        <p>We find the real problem. <strong>Then we fix it right.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Tool promo -->
+  <ToolPromo
+    image="/photos/doordiagnosis-logo.webp"
+    imageAlt="DoorDiagnosis garage door troubleshooting tool"
+    heading={"Not Sure What's Wrong With Your Door?"}
+    text={"Our free DoorDiagnosis™ tool helps you identify common garage door problems in under 60 seconds. Answer a few quick questions and we'll tell you what's likely broken and whether you need a professional repair."}
+    href="/homeowner-tools/door-diagnosis#troubleshooting"
+    label="Diagnose My Door Now"
+  />
+
 </ServicePage>
+
+<style>
+  /* ---------- Photos ---------- */
+  .nd-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .nd-ph {
+    display: grid;
+    place-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: var(--space-6);
+    border: 2px dashed var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--sand);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+
+  .nd-ph strong {
+    color: var(--bronze-700);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Stats ---------- */
+  .nd-stats__grid {
+    display: grid;
+    gap: var(--space-10);
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  @media (min-width: 760px) {
+    .nd-stats__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .nd-stats__num {
+    display: block;
+    color: var(--bronze-200);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 1.5rem + 1.5vw, 2.8rem);
+    line-height: 1;
+  }
+
+  .nd-stats__grid p {
+    max-width: 28ch;
+    margin: var(--space-3) auto 0;
+    font-size: var(--text-sm);
+  }
+
+  /* ---------- Problem cards ---------- */
+  .nd-types {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 900px) {
+    .nd-types {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .nd-types > * {
+    min-width: 0;
+  }
+
+  .nd-type {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .nd-type > * + * {
+    margin-top: 0;
+  }
+
+  .nd-type .nd-img,
+  .nd-type .nd-ph {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .nd-type__body {
+    padding: var(--space-5) var(--space-6) var(--space-6);
+  }
+
+  .nd-type__body h3 {
+    margin-bottom: var(--space-2);
+  }
+
+  .nd-subhead {
+    margin: var(--space-12) 0 var(--space-5);
+    text-align: center;
+  }
+
+  /* ---------- Chips ---------- */
+  .nd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .nd-chips .chip {
+    padding: 0.55rem 1.05rem;
+    font-size: var(--text-base);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nd-bottomline {
+    max-width: 60ch;
+    margin: var(--space-10) auto 0;
+    font-size: var(--text-lg);
+    text-align: center;
+  }
+
+  /* ---------- Steps ---------- */
+  .nd-steps {
+    display: grid;
+    gap: var(--space-10);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 900px) {
+    .nd-steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .nd-step .nd-img,
+  .nd-step .nd-ph {
+    aspect-ratio: 16 / 9;
+    margin-bottom: var(--space-5);
+  }
+
+  .nd-step__num {
+    display: block;
+    margin-top: var(--space-5);
+    color: var(--bronze-600);
+    font-family: var(--font-heading);
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+
+  .nd-step h3 {
+    margin-top: var(--space-2);
+  }
+
+  .nd-step p {
+    margin-top: var(--space-2);
+    color: var(--text);
+  }
+
+  /* ---------- Checklist ---------- */
+  .nd-checks {
+    margin-top: var(--space-8);
+  }
+
+  .nd-checks li {
+    color: var(--text);
+  }
+
+  .nd-checks li::before {
+    content: "";
+    flex: 0 0 0.6rem;
+    height: 0.6rem;
+    margin-top: 0.5em;
+    border-radius: 50%;
+    background: var(--bronze-600);
+  }
+
+  .nd-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  /* ---------- Pull quote ---------- */
+  .highlight {
+    max-width: 62rem;
+    margin-inline: auto;
+    padding: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border: 1px solid var(--bronze);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(circle at 0% 0%, rgb(255 255 255 / 0.1), transparent 60%),
+      linear-gradient(150deg, var(--navy), var(--navy-800));
+    box-shadow: var(--shadow-lg);
+    color: rgb(255 255 255 / 0.9);
+    text-align: center;
+  }
+
+  .highlight :global(.highlight__icon) {
+    margin: 0 auto var(--space-4);
+    color: var(--bronze-300);
+  }
+
+  .highlight p {
+    font-family: var(--font-heading);
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+    line-height: 1.7;
+  }
+
+  .highlight strong {
+    color: var(--bronze-300);
+    font-weight: 600;
+  }
+</style>

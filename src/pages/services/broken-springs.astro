@@ -4,6 +4,8 @@ import ServicePage, { type ServicePageContent } from '../../layouts/ServicePage.
 import ServiceSection from '../../components/services/ServiceSection.astro';
 import ServiceHighlights from '../../components/services/ServiceHighlights.astro';
 import ToolPromo from '../../components/services/ToolPromo.astro';
+import BeforeAfterSlider from '../../components/BeforeAfterSlider.astro';
+import Icon from '../../components/ui/Icon.astro';
 
 const title = "Broken Garage Door Spring Repair | Isabella Garage Door";
 const description = "Broken garage door spring in Mt. Pleasant? We provide same-day spring replacement throughout Central Michigan. Expert service, fair pricing, and safety guaranteed. Call 989-572-0303.";
@@ -46,6 +48,51 @@ const springSchema = {
   }
 };
 
+// ---------- Page copy and photo slots ----------
+
+const signs = [
+  "Loud bang, like a gunshot or firecracker",
+  "Door only lifts a few inches or won't open",
+  "Visible gap in the spring coil above the door",
+  "Door feels extremely heavy to lift by hand",
+  "Opener runs but the door doesn't move",
+];
+
+const steps = [
+  {
+    n: "01",
+    title: "Call or text us",
+    body: "Tell us what's happening with your garage door. We'll discuss the problem and arrange a service time that works for you.",
+    img: "/photos/broken-spring-homeowner-texting-isabella-garage-door.avif",
+    alt: "Homeowner contacting Isabella Garage Door about a broken spring",
+    ph: "Homeowner contacting us to schedule service.",
+  },
+  {
+    n: "02",
+    title: "We replace the broken spring",
+    body: "We'll inspect the spring system, explain what needs attention, and provide upfront pricing before completing the repair.",
+    img: "/photos/broken-spring-garage-door-technician-working-on-spring.avif",
+    alt: "Technician replacing a garage door torsion spring",
+    ph: "Technician working on the garage door spring assembly.",
+  },
+  {
+    n: "03",
+    title: "We balance and test",
+    body: "We'll check the door's balance, test its operation and safety features, and complete a final inspection before we leave.",
+    img: "/photos/garage-door-balance-test-tech.avif",
+    alt: "Technician testing garage door operation after spring replacement",
+    ph: "Garage door being tested during the final inspection.",
+  },
+];
+
+const includes = [
+  "Both springs replaced, even if only one broke",
+  "Door balancing for smooth, easy operation",
+  "Safety testing of the entire system",
+  "Complete inspection at no extra charge",
+  "Warranty on parts and labor",
+];
+
 const content: Omit<ServicePageContent, 'schema'> = {
   title: title,
   description: description,
@@ -55,10 +102,11 @@ const content: Omit<ServicePageContent, 'schema'> = {
   },
   hero: {
     title: "Broken Garage Door Spring?",
-    image: "/photos/garage-door-spring-repair.avif",
+    image: "/photos/spring-garage-door-4x3-two.avif",
     imageAlt: "Professional garage door spring repair in Mt. Pleasant, Michigan",
     paragraphs: [
-      "Your garage door spring just snapped with a loud bang—and now your door won't open. We've been there dozens of times. Isabella Garage Door provides fast, safe spring replacement throughout Mt. Pleasant, Alma, Clare, and all of Central Michigan."
+      "Your spring just snapped with a loud bang, and now your door won't open. We've been there dozens of times.",
+      "Isabella Garage Door provides fast, safe spring replacement throughout Mt. Pleasant, Alma, Clare, and all of Central Michigan."
     ],
     callout: "<strong>Car stuck in your garage and can't get out?</strong> Call or text us now.",
     smsHref: "sms:+19895720303?&body=Hi%2C%20I%20need%20help%20with%20a%20broken%20garage%20door%20spring."
@@ -79,7 +127,7 @@ const content: Omit<ServicePageContent, 'schema'> = {
       },
       {
         question: "Can I replace a garage door spring myself?",
-        answer: "<p>We strongly advise against it. Garage door springs are under extreme tension. When a spring breaks or is released improperly, it can cause serious injury. Professional technicians use specialized tools and safety proceedures to handle springs safely.</p>"
+        answer: "<p>We strongly advise against it. Garage door springs are under extreme tension. When a spring breaks or is released improperly, it can cause serious injury. Professional technicians use specialized tools and safety procedures to handle springs safely.</p>"
       },
       {
         question: "How long does spring replacement take?",
@@ -93,7 +141,7 @@ const content: Omit<ServicePageContent, 'schema'> = {
   },
   research: {
     heading: "Still researching garage door springs?",
-    text: "We’ve written a detailed guide explaining the typical cost of spring replacement in the Mt. Pleasant area and what homeowners should expect during the repair process",
+    text: "We’ve written a detailed guide explaining the typical cost of spring replacement in the Mt. Pleasant area and what homeowners should expect during the repair process.",
     post: {
       image: "/photos/thumbnails/spring-cost-mt-pleasant-michigan.webp",
       imageAlt: "Garage door spring replacement cost guide for Mt. Pleasant",
@@ -105,29 +153,366 @@ const content: Omit<ServicePageContent, 'schema'> = {
   cta: {
     label: "Schedule Spring Repair Now"
   },
-  signoff: "Broken spring repair done right, the first time, with expert, dependable service that gets your door moving safely again."
+  signoff: "Broken spring repair done right, the first time, with expert, dependable service that gets your door moving safely again.",
+  bookingCta: {
+    heading: "Car stuck in the garage?",
+    body: "Book your spring repair online. Most spring replacements take about an hour, and we'll give you a realistic time window.",
+    primaryLabel: "Schedule Spring Repair",
+    primaryHref: "/booking#book-online",
+  },
 };
 ---
 
 <ServicePage {...content} schema={[springSchema]}>
-  <ServiceSection heading={"Fast, Safe Spring Repair You Can Trust"} image="/photos/Broken-spring.webp" imageAlt="Broken garage door spring showing gap in coil">
-    <p> A broken spring doesn't just mean an inconvenient repair—it means your 200+ pound garage door has no counterbalance. Operating the door in this condition is NOT safe. It risks severe injury and damages to your opener and door. </p>
-    <p> Our spring replacements restore your door's safety and reliability. We replace both springs (even if only one broke), balance your door, and test the entire system before we leave. </p>
+
+  <!-- 1. Intro -->
+  <ServiceSection
+    heading="Fast, Safe Spring Repair You Can Trust"
+    eyebrow="Emergency Repair"
+    image="/photos/spring-garage-door.avif"
+    imageAlt="Broken garage door spring showing gap in coil"
+  >
+    <p>A broken spring means your 200+ pound garage door has no counterbalance. Operating the door in this condition is not safe. It can injure someone and damage your opener and door.</p>
+    <p>We replace both springs, even if only one broke. Then we balance your door and test the entire system before we leave.</p>
   </ServiceSection>
 
-  <ServiceSection heading={"How to Know If Your Spring Is Broken"} tone="sand">
-    <ul><li><strong>Loud bang from the garage</strong> — sounds like a gunshot or firecracker (this is the spring breaking)</li><li><strong>Garage door only lifts a few inches</strong> or won't open at all</li><li><strong>Visible gap in the spring</strong> coil above the door (it looks split in two)</li><li><strong>Door feels extremely heavy</strong> when you try to lift it manually</li><li><strong>Opener motor runs but door doesn't move</strong> (motor can't lift the weight)</li></ul>
-    <p><strong>Not sure what's wrong?</strong> Use our free <a href="/homeowner-tools/door-diagnosis#troubleshooting">DoorDiagnosis™ tool</a> to walk through common issues step-by-step. It takes less than 60 seconds. </p>
-  </ServiceSection>
+  <!-- 2. Highlights -->
+  <section class="section section--navy nd-stats" aria-label="Repair highlights">
+    <div class="container">
+      <ul class="nd-stats__grid reveal">
+        <li>
+          <span class="nd-stats__num">Proper Sizing</span>
+          <p>Springs matched to your door for proper balance and reliable operation.</p>
+        </li>
+        <li>
+          <span class="nd-stats__num">~1 hr</span>
+          <p>A typical spring replacement takes about an hour.</p>
+        </li>
+        <li>
+          <span class="nd-stats__num">Same day</span>
+          <p>Available for most Mt. Pleasant area calls, when we have availability.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-  <ServiceSection heading={"Why You Should Act Quickly"}>
-    <p> We know it's tempting to try to "make it work" until you have time to deal with it. But operating a garage door with a broken spring is dangerous: </p>
-    <ul><li><strong>Injury risk:</strong> The door can fall suddenly, causing serious harm</li><li><strong>Opener damage:</strong> Your opener isn't designed to lift your garage door without spring assistance—forcing it burns out the motor</li><li><strong>Second spring failure:</strong> If one spring broke, the other is about to fail</li></ul>
-    <p><strong>Bottom line:</strong> Don't use the door until the spring is replaced. It's not safe, and it'll cost you more in the long run. </p>
-    <p><a href="/homeowner-tools/easy-estimate#estimate-form" class="btn btn--primary">Get Instant Price Estimate</a></p>
-  </ServiceSection>
+  <!-- 3. Before & after -->
+  <section class="section" aria-labelledby="before-after-heading">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">See the difference</span>
+        <h2 id="before-after-heading">Broken spring. Working door.</h2>
+      </header>
+      <BeforeAfterSlider
+        before="/photos/broken-garage-door-spring-before.avif"
+        after="/photos/broken-garage-door-spring-after.avif"
+        beforeAlt="Broken garage door spring with a gap in the coil"
+        afterAlt="New garage door spring installed"
+        beforeLabel="Broken spring"
+        afterLabel="New spring"
+        start={50}
+        aspect="16 / 9"
+      />
+    </div>
+  </section>
 
-  <ServiceHighlights heading={"Restoring Your Door’s Performance"} items={[{"title":"Repairs Done Right the First Time","body":"<p> When a spring breaks, the other one is usually close behind. We install a properly matched set so your door runs smoothly and you’re not facing another failure weeks later. </p>"},{"title":"High-Quality Springs","body":"<p> We provide rugged, high-performance springs that deliver smooth, dependable operation for every residential door. </p>"},{"title":"Full System Check Included","body":"<p> Every spring replacement includes door balancing, safety testing, and complete inspection at no extra charge. </p>"},{"title":"Warranty on Parts and Labor","body":"<p> We stand behind our work. If there's an issue with the springs we install, we make it right—everytime. </p>"},{"title":"Same-Day Service","body":"<p> We know you need your garage. Most Mt. Pleasant area calls get same-day service when available. </p>"}]} tone="sand" />
+  <!-- 4. Signs -->
+  <section class="section section--sand" aria-labelledby="signs-heading">
+    <div class="container container--narrow">
+      <header class="section-head reveal">
+        <span class="eyebrow">Know the signs</span>
+        <h2 id="signs-heading">Is your spring broken?</h2>
+        <p>If any of these sound familiar, don't try to use the door.</p>
+      </header>
+      <ul class="nd-chips reveal">
+        {signs.map((sign) => (
+          <li class="chip">{sign}</li>
+        ))}
+      </ul>
+      <p class="nd-bottomline reveal"><strong>Bottom line:</strong> Don't operate the door until the spring is replaced. Forcing it can injure someone and burn out your opener. Not sure what's wrong? Try our free <a href="/homeowner-tools/door-diagnosis#troubleshooting">DoorDiagnosis™ tool</a>, which takes under 60 seconds.</p>
+    </div>
+  </section>
 
-  <ToolPromo image="/photos/springstatus-logo.webp" imageAlt="SpringStatus torsion spring lifespan estimator" heading={"Curious How Much Life Your Springs Have Left?"} text={"Our free SpringStatus™ Tool helps you estimate the remaining lifespan of your garage door springs based on a few quick questions. Find out if you're due for replacement soon—before you hear that loud bang."} href="/homeowner-tools/spring-status#springstatus" label="Check Your Springs Now" />
+  <!-- 5. Steps -->
+  <section class="section section--white" aria-labelledby="steps-heading">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">Repair day</span>
+        <h2 id="steps-heading">Three steps to a working door</h2>
+      </header>
+      <ol class="nd-steps">
+        {steps.map((step) => (
+          <li class="nd-step reveal">
+            {step.img ? (
+              <img class="nd-img" src={step.img} alt={step.alt} loading="lazy" />
+            ) : (
+              <div class="nd-ph"><strong>Photo to add</strong>{step.ph}</div>
+            )}
+            <span class="nd-step__num">{step.n}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. Standards -->
+  <ServiceHighlights
+    heading="Why homeowners trust our spring repair"
+    eyebrow="Our standards"
+    tone="default"
+    items={[
+      {
+        title: "Repairs done right the first time",
+        body: "<p>When a spring breaks, the other one is usually close behind. We install a properly matched set so your door runs smoothly and you're not facing another failure weeks later.</p>",
+        icon: "tools",
+      },
+      {
+        title: "Full system check included",
+        body: "<p>Every spring replacement includes door balancing, safety testing, and a complete inspection at no extra charge.</p>",
+        icon: "gauge",
+      },
+      {
+        title: "Warranty on parts and labor",
+        body: "<p>We stand behind our work. If there's an issue with the springs we install, we make it right, every time.</p>",
+        icon: "handshake",
+      },
+      {
+        title: "Same-day service",
+        body: "<p>We know you need your garage. Most Mt. Pleasant area calls get same-day service when available.</p>",
+        icon: "calendar",
+      },
+    ]}
+  />
+
+  <!-- 7. Pull quote -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="highlight reveal">
+        <Icon name="tools" class="highlight__icon" size="2rem" />
+        <p>Your door moves safely again. <strong>Done right, the first time.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. What's included -->
+  <section class="section" aria-labelledby="included-heading">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <span class="eyebrow">What's included</span>
+          <h2 id="included-heading">Everything your door needs to run safely again</h2>
+          <ul class="check-list nd-checks">
+            {includes.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <div class="nd-cta-row">
+            <a href="/booking#book-online" class="btn btn--primary">Schedule Spring Repair</a>
+            <a href="/homeowner-tools/easy-estimate#estimate-form" class="btn btn--outline">Get Instant Price Estimate</a>
+          </div>
+        </div>
+        <div class="reveal">
+          <img
+            class="nd-img"
+            src="/photos/elevating-garage-door-section.webp"
+            alt="Technician balancing a garage door after spring replacement"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Tool promo -->
+  <ToolPromo
+    image="/photos/springstatus-logo.webp"
+    imageAlt="SpringStatus torsion spring lifespan estimator"
+    heading={"Curious How Much Life Your Springs Have Left?"}
+    text={"Our free SpringStatus™ Tool helps you estimate the remaining lifespan of your garage door springs based on a few quick questions. Find out if you're due for replacement soon—before you hear that loud bang."}
+    href="/homeowner-tools/spring-status#springstatus"
+    label="Check Your Springs Now"
+  />
+
 </ServicePage>
+
+<style>
+  /* ---------- Photos ---------- */
+  .nd-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .nd-ph {
+    display: grid;
+    place-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: var(--space-6);
+    border: 2px dashed var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--sand);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+
+  .nd-ph strong {
+    color: var(--bronze-700);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Stats ---------- */
+  .nd-stats__grid {
+    display: grid;
+    gap: var(--space-10);
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  @media (min-width: 760px) {
+    .nd-stats__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .nd-stats__num {
+    display: block;
+    color: var(--bronze-200);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 1.5rem + 1.5vw, 2.8rem);
+    line-height: 1;
+  }
+
+  .nd-stats__grid p {
+    max-width: 28ch;
+    margin: var(--space-3) auto 0;
+    font-size: var(--text-sm);
+  }
+
+  /* ---------- Signs ---------- */
+  .nd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .nd-chips .chip {
+    padding: 0.55rem 1.05rem;
+    font-size: var(--text-base);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nd-bottomline {
+    max-width: 60ch;
+    margin: var(--space-10) auto 0;
+    font-size: var(--text-lg);
+    text-align: center;
+  }
+
+  /* ---------- Steps ---------- */
+  .nd-steps {
+    display: grid;
+    gap: var(--space-10);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 900px) {
+    .nd-steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .nd-step .nd-img,
+  .nd-step .nd-ph {
+    aspect-ratio: 16 / 9;
+    margin-bottom: var(--space-5);
+  }
+
+  .nd-step__num {
+    display: block;
+    margin-top: var(--space-5);
+    color: var(--bronze-600);
+    font-family: var(--font-heading);
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+
+  .nd-step h3 {
+    margin-top: var(--space-2);
+  }
+
+  .nd-step p {
+    margin-top: var(--space-2);
+    color: var(--text);
+  }
+
+  /* ---------- Included ---------- */
+  .nd-checks {
+    margin-top: var(--space-8);
+  }
+
+  .nd-checks li {
+    color: var(--text);
+  }
+
+  .nd-checks li::before {
+    content: "";
+    flex: 0 0 0.6rem;
+    height: 0.6rem;
+    margin-top: 0.5em;
+    border-radius: 50%;
+    background: var(--bronze-600);
+  }
+
+  .nd-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  /* ---------- Pull quote ---------- */
+  .highlight {
+    max-width: 62rem;
+    margin-inline: auto;
+    padding: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border: 1px solid var(--bronze);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(circle at 0% 0%, rgb(255 255 255 / 0.1), transparent 60%),
+      linear-gradient(150deg, var(--navy), var(--navy-800));
+    box-shadow: var(--shadow-lg);
+    color: rgb(255 255 255 / 0.9);
+    text-align: center;
+  }
+
+  .highlight :global(.highlight__icon) {
+    margin: 0 auto var(--space-4);
+    color: var(--bronze-300);
+  }
+
+  .highlight p {
+    font-family: var(--font-heading);
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+    line-height: 1.7;
+  }
+
+  .highlight strong {
+    color: var(--bronze-300);
+    font-weight: 600;
+  }
+</style>

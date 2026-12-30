@@ -2,11 +2,12 @@
 import Price from '../ui/Price.astro';
 // long words may break, especially on ipad, use shorter synonyms or a different amount of active coupons
 const showFirstCoupon = false;  // Spring Special
-const showSecondCoupon = true; // Thanksgiving Special
+const showSecondCoupon = false; // Thanksgiving Special
 const showThirdCoupon = false;   // Storm Season Special
 const showFourthCoupon = false; // September Special
 const showFifthCoupon = false;    // Torsion Spring Special
 const showSixthCoupon = true;    // Local Hero Discount
+const showSeventhCoupon = true;  // New Door Special
 ---
 
 <div class="coupons-container">
@@ -73,7 +74,7 @@ const showSixthCoupon = true;    // Local Hero Discount
 
 {showSixthCoupon && (
 <a href="/contact" class="coupon-bleed" aria-label="Go to contact page">
-  <div class="coupon">
+  <div class="coupon coupon--photo" style="--coupon-photo: url('/photos/photos/firefighter-bg.webp');">
     <h2>Local Hero Discount</h2>
     <p class="offer"><span><Price name="couponLocalHero" /> OFF</span> Any Repair for Veterans & First Responders</p>
     <p class="details">We appreciate your service to our Central Michigan community</p>
@@ -82,6 +83,19 @@ const showSixthCoupon = true;    // Local Hero Discount
   </div>
 </a>
 )}
+
+{showSeventhCoupon && (
+<a href="/contact" class="coupon-bleed" aria-label="Go to contact page">
+  <div class="coupon coupon--photo" style="--coupon-photo: url('/photos/photos/new-garage-door-installed-today.webp');">
+    <h2>New Door Special</h2>
+    <p class="offer"><span>$100 OFF</span> Any New Garage Door Installation</p>
+    <p class="details">Mention this coupon when you book your free consultation</p>
+    <p class="expiration">Limited time offer</p>
+    <button type="button" class="print-coupon-btn">Print Coupon</button>
+  </div>
+</a>
+)}
+
 </div>
 
 <style>
@@ -154,7 +168,6 @@ const showSixthCoupon = true;    // Local Hero Discount
   .coupon .details,
   .coupon p {
     margin-top: var(--space-2);
-    color: var(--muted);
     font-size: var(--text-sm);
   }
 
@@ -182,6 +195,34 @@ const showSixthCoupon = true;    // Local Hero Discount
     background: var(--navy);
     color: var(--white);
   }
+
+
+  /* Photo-backed coupon: image sits behind a light overlay so text stays readable */
+  .coupon--photo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .coupon--photo::before,
+  .coupon--photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -2;
+  }
+
+  .coupon--photo::before {
+    background: var(--coupon-photo) center / cover no-repeat;
+  }
+
+  .coupon--photo::after {
+    background: rgb(255 255 255 / 0.77);
+    z-index: -1;
+  }
+
 </style>
 
 <script>

@@ -20,9 +20,10 @@ interface Props {
   tone?: 'default' | 'white' | 'sand';
   /** Show a check icon badge on each card (default true) */
   icons?: boolean;
+  columns?: 2 | 3;
 }
 
-const { heading, eyebrow, intro, items, tone = 'sand', icons = true } = Astro.props;
+const { heading, eyebrow, intro, items, tone = 'sand', icons = true, columns = 2  } = Astro.props;
 ---
 
 <section class:list={['section', { 'section--white': tone === 'white', 'section--sand': tone === 'sand' }]}>
@@ -32,7 +33,7 @@ const { heading, eyebrow, intro, items, tone = 'sand', icons = true } = Astro.pr
       <h2 set:html={heading} />
       {intro && <p set:html={intro} />}
     </div>
-    <div class="highlights">
+        <div class="highlights" style={`--cols: ${columns}`}>
       {items.map((item) => (
         <div class="card highlight reveal">
           {icons && <span class="card__icon"><Icon name={item.icon ?? 'check-circle'} /></span>}
@@ -56,6 +57,7 @@ const { heading, eyebrow, intro, items, tone = 'sand', icons = true } = Astro.pr
 
   .highlight {
     flex: 1 1 100%;
+    border-top: 4px solid var(--bronze);
   }
 
   @media (min-width: 640px) {
@@ -66,7 +68,7 @@ const { heading, eyebrow, intro, items, tone = 'sand', icons = true } = Astro.pr
 
   @media (min-width: 1000px) {
     .highlight {
-      flex: 0 1 calc((100% - 2 * var(--gap)) / 3);
+      flex: 0 1 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
     }
   }
 

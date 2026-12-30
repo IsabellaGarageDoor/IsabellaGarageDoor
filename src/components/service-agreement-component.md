@@ -1,9 +1,9 @@
 # Garage Door Service Agreement
 
-**Business Name:** Isabella Garage Door, a DBA of Schwab & Co. Holdings LLC<br>
-**Phone:** 989-572-0303<br>
-**Email:** [isabellagaragedoor@gmail.com](mailto:isabellagaragedoor@gmail.com)<br>
-**Service Area:** Based in Isabella County, MI — Proudly serving Isabella County and surrounding communities<br>
+**Contractor:** Schwab & Co. Holdings LLC  
+**Assumed Name/DBA:** Isabella Garage Door  
+**Phone:** 989-572-0303  
+**Email:** isabellagaragedoor@gmail.com
 
 ---
 
@@ -87,7 +87,7 @@ No refunds will be issued for completed and accepted services. Final payment con
 
 ## 5. Warranty
 
-The Contractor warrants all workmanship for a period of 90 days from the date of service completion. This warranty covers defects in labor or installation directly attributable to the Contractor’s work.
+The Contractor warrants all workmanship for a period of 1 year from the date of service completion. This warranty covers defects in labor or installation directly attributable to the Contractor’s work.
 
 Installed products or components are covered only by their respective manufacturer warranties, if applicable. The Contractor does not extend or modify any manufacturer warranty.
 
@@ -207,23 +207,13 @@ The Contractor will not use the Client’s contact information for marketing pur
 
 ## 11. Dispute Resolution
 
-11.1 Disputes shall be resolved through mediation conducted by a mutually agreed mediator in Isabella County, MI, before either party may initiate arbitration or legal proceedings.
+The Contractor and Client agree to make reasonable efforts to resolve any disagreements or disputes arising from services performed under this Agreement through direct communication and good-faith discussion.
 
-11.2 If the parties cannot agree on a mediator within 15 days after notice of the dispute, either party may request appointment of a mediator by the American Arbitration Association or another neutral service.
+Neither party is required to participate in mediation or arbitration before pursuing legal action. Either party may bring a claim in a court of competent jurisdiction, including the Small Claims Division of a Michigan District Court when the claim qualifies under applicable law.
 
-11.3 If mediation fails to resolve the dispute, the parties agree to binding arbitration before a mutually agreed-upon arbitrator in Isabella County, MI. If the parties cannot agree on an arbitrator within 15 days of the mediation's conclusion, arbitration shall be conducted under the rules of the American Arbitration Association in Isabella County, MI.
+Nothing in this Agreement shall limit either party's right to pursue any legal remedies available under applicable Michigan or federal law.
 
-11.4 No legal action or court proceeding may be initiated by either party unless mediation and, if necessary, arbitration have first been completed.
-
-11.5 In any arbitration or legal proceeding to enforce an arbitration award or recover unpaid fees, Schwab & Co. Holdings LLC, operating under the assumed name Isabella Garage Door, shall be entitled to recover its reasonable attorney’s fees and costs incurred. For the purposes of this provision, the Contractor shall be considered the prevailing party.
-
-11.6 Nothing in this section shall prevent either party from seeking temporary injunctive relief in court to preserve the status quo pending arbitration.
-
-11.7 Nothing in this section shall limit the Contractor’s right to record a lien or pursue remedies available under Michigan’s Construction Lien Act.
-
-11.8 Any arbitration conducted pursuant to this Agreement shall be governed by the substantive laws of the State of Michigan. The arbitrator shall strictly apply the terms of this Agreement and Michigan law, and shall have no authority to render a decision based on principles of equity or fairness that would modify or ignore the express terms of this Agreement.
-
-11.9 The arbitrator shall issue a written decision stating the factual and legal basis for the award. The arbitrator shall apply the substantive law of the State of Michigan. Failure to do so shall be grounds for vacating the award under applicable law.
+Nothing in this section limits the Contractor's right to pursue collection of unpaid balances, record a construction lien, or exercise any other remedies available under Michigan law.
 
 ---
 
@@ -256,8 +246,6 @@ If any provision of this Agreement is determined to be invalid, illegal, or unen
 ## 16. Governing Law
 
 This Agreement shall be governed by and construed in accordance with the laws of the State of Michigan, without regard to its conflict of law principles.
-
-As outlined in Section 11 (Dispute Resolution), the parties agree to resolve disputes through mediation and, if necessary, binding arbitration in Isabella County, Michigan. Except as otherwise provided in this Agreement, no legal action or court proceeding may be initiated until mediation and arbitration have been completed.
 
 Any judicial proceeding permitted under this Agreement, including enforcement of an arbitration award or the pursuit of injunctive relief, shall be brought exclusively in the state courts of Isabella County, Michigan, under the laws of the State of Michigan. The parties consent to the jurisdiction and venue of such courts for these limited purposes.
 

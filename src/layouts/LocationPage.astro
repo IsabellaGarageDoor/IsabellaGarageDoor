@@ -10,7 +10,7 @@ import TrustBadges from '../components/TrustBadges.astro';
 import ServiceCards, { type ServiceCard } from '../components/ServiceCards.astro';
 import Accordion, { type AccordionItem } from '../components/ui/Accordion.astro';
 import ReviewsSection from '../components/ReviewsSection.astro';
-import BookingCta from '../components/BookingCta.astro';
+import BookingCta, { type Props as BookingCtaProps } from '../components/BookingCta.astro';
 import Faq from '../components/ui/Faq.astro';
 import AskAbelCard from '../components/AskAbelCard.astro';
 import HomeownerToolbox from '../components/HomeownerToolbox.astro';
@@ -50,6 +50,8 @@ export interface LocationContent {
   closing: { heading: string; paragraphs: string[] };
   /** Line in the closing sign-off under the business name */
   signoff: string;
+  /** Booking band copy. Omit for the city default, pass false to hide it. */
+  bookingCta?: Partial<BookingCtaProps> | false;
 }
 
 const c = Astro.props as LocationContent;
@@ -144,7 +146,7 @@ const path = publicPath(Astro.url);
     </div>
   </section>
 
-  <BookingCta />
+  {c.bookingCta !== false && <BookingCta city={c.name} {...(c.bookingCta ?? {})} />}
 
   <Faq heading={c.faq.heading} items={c.faq.items} />
 

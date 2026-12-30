@@ -1,0 +1,231 @@
+---
+// Before/after comparison with an angled, draggable divider.
+// Usage:
+// <BeforeAfterSlider before="/photos/old.webp" after="/photos/new.webp"
+//   beforeAlt="..." afterAlt="..." tilt={10} />
+// Both photos should be taken from the same spot and framing.
+
+export interface Props {
+  before?: string;          // path to the "before" image
+  after?: string;           // path to the "after" image
+  beforeAlt: string;
+  afterAlt: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+  start?: number;           // starting divider position, 0-100
+  tilt?: number;            // divider angle in degrees. 0 = straight up and down. Negative tilts the other way.
+  aspect?: string;          // frame shape, e.g. "4 / 3" or "16 / 10"
+  objectPosition?: string;  // crop focus, e.g. "center 60%"
+}
+
+const {
+  before = '',
+  after = '',
+  beforeAlt,
+  afterAlt,
+  beforeLabel = 'Before',
+  afterLabel = 'After',
+  start = 50,
+  tilt = -10,
+  aspect = '4 / 3',
+  objectPosition = 'center',
+} = Astro.props;
+---
+
+<div
+  class="ba"
+  data-ba
+  style={`--f: ${start / 100}; --tilt: ${tilt}deg; --ratio: ${aspect}; --obj: ${objectPosition};`}
+>
+  <div class="ba__frame">
+    <!-- After sits underneath, full size -->
+    <div class="ba__layer ba__layer--after">
+      {after ? (
+        <img src={after} alt={afterAlt} loading="lazy" />
+      ) : (
+        <div class="ba__ph"><strong>Photo to add</strong>{afterLabel} photo</div>
+      )}
+    </div>
+
+    <!-- Before sits on top, clipped to one side of the angled divider -->
+    <div class="ba__layer ba__layer--before">
+      {before ? (
+        <img src={before} alt={beforeAlt} loading="lazy" />
+      ) : (
+        <div class="ba__ph"><strong>Photo to add</strong>{beforeLabel} photo</div>
+      )}
+    </div>
+
+    <span class="ba__tag ba__tag--before">{beforeLabel}</span>
+    <span class="ba__tag ba__tag--after">{afterLabel}</span>
+
+    <div class="ba__handle" aria-hidden="true"></div>
+
+    <!-- Invisible range input covers the frame so the whole image is draggable -->
+    <input
+      class="ba__range"
+      type="range"
+      min="0"
+      max="100"
+      value={start}
+      aria-label={`Compare ${beforeLabel} and ${afterLabel}`}
+    />
+  </div>
+</div>
+
+<style>
+  .ba {
+    width: 100%;
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+
+  .ba__frame {
+    position: relative;
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+    container-type: size;
+    border-radius: var(--radius);
+    background: var(--sand);
+    box-shadow: var(--shadow);
+    touch-action: pan-y;
+    user-select: none;
+    max-height: 70vh;
+
+    /* Divider geometry. --dx is how far the line leans across the full height.
+       --mid is the horizontal position where the line crosses the middle of the frame. */
+    --dx: calc(100cqh * tan(var(--tilt)));
+    --mid: calc(-0.5 * var(--dx) + (100cqw + var(--dx)) * var(--f));
+  }
+
+  .ba__layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ba__layer img,
+  .ba__ph {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--obj);
+  }
+
+  /* Before is visible to the left of the angled line */
+  .ba__layer--before {
+    clip-path: polygon(
+      0 0,
+      calc(var(--mid) - var(--dx) / 2) 0,
+      calc(var(--mid) + var(--dx) / 2) 100%,
+      0 100%
+    );
+  }
+
+  .ba__ph {
+    display: grid;
+    place-content: center;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border: 2px dashed var(--line-strong);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+
+  .ba__ph strong {
+    color: var(--bronze-700);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .ba__tag {
+    position: absolute;
+    bottom: var(--space-3);
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: rgb(12 26 42 / 0.75);
+    color: var(--white);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .ba__tag--before {
+    left: var(--space-3);
+  }
+
+  .ba__tag--after {
+    right: var(--space-3);
+  }
+
+  /* The divider line. It is tall enough to run past the frame edges, and is
+     rotated by the same tilt as the clip edge so the two line up. */
+  .ba__handle {
+    position: absolute;
+    top: 50%;
+    left: var(--mid);
+    width: 3px;
+    height: 200%;
+    background: var(--white);
+    box-shadow: 0 0 0 1px rgb(17 35 56 / 0.2);
+    transform: translate(-50%, -50%) rotate(calc(-1 * var(--tilt)));
+    pointer-events: none;
+  }
+
+  .ba__handle::after {
+    content: "‹ ›";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    /* Counter-rotate so the arrows stay upright */
+    transform: translate(-50%, -50%) rotate(var(--tilt));
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    color: var(--navy);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .ba__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .ba__frame:has(.ba__range:focus-visible) {
+    outline: 3px solid var(--bronze-600);
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  // Moves the angled divider as the slider changes. Runs once per page,
+  // however many instances are on it.
+  document.querySelectorAll<HTMLElement>('[data-ba]').forEach((root) => {
+    if (root.dataset.baReady) return;
+    root.dataset.baReady = 'true';
+
+    const range = root.querySelector<HTMLInputElement>('.ba__range');
+    if (!range) return;
+
+    range.addEventListener('input', () => {
+      root.style.setProperty('--f', String(Number(range.value) / 100));
+    });
+  });
+</script>

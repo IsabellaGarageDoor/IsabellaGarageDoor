@@ -1,11 +1,19 @@
 ---
-// New Garage Door Installation Mt. Pleasant MI page. This page's own text lives here; the shared layout is layouts/ServicePage.astro.
-import ServicePage, { type ServicePageContent } from '../../layouts/ServicePage.astro';
-import ServiceSection from '../../components/services/ServiceSection.astro';
-import ServiceHighlights from '../../components/services/ServiceHighlights.astro';
-import ToolPromo from '../../components/services/ToolPromo.astro';
+// New Garage Door Installation, Mt. Pleasant MI.
+// layouts/ServicePage.astro supplies the header, breadcrumbs, hero, FAQ, booking band,
+// blog block and sign-off. This file supplies the page content and the body sections.
+//
+// PHOTOS: each photo slot is a placeholder until its `img` field is set.
+//   - Search this file for "Photo to add" to find any empty slots.
 
-const title = "New Garage Door Installation Mt. Pleasant MI | Isabella Garage Door";
+import ServicePage, { type ServicePageContent } from '../../layouts/ServicePage.astro';
+import BeforeAfterSlider from '../../components/BeforeAfterSlider.astro';
+import Icon from '../../components/ui/Icon.astro';
+import newDoorImg from '../../assets/images/core-services-new-installation.webp';
+import ServiceHighlights from '../../components/services/ServiceHighlights.astro';
+import ServiceSection from '../../components/services/ServiceSection.astro';
+
+const title = "New Garage Door Installation | Isabella Garage Door";
 const description = "Professional new garage door installation in Mt. Pleasant, Alma, and Clare. Expert guidance, quality doors, precise installation. Transform your home's curb appeal. Call 989-572-0303.";
 
 const installationSchema = {
@@ -67,12 +75,128 @@ const installationSchema = {
 /*
 <section>
 <a href="/about/testimonials" style="text-decoration: none; color: inherit; display: block;">
-  <TestimonialCard 
+  <TestimonialCard
     quote="Our experience with Isabella Garage Door was exceptional. They provided high quality service and made us feel valued as customers. If you're in Mount Pleasant and need garage door services, I wholeheartedly recommend giving them a call. You won't be disappointed!"
     author="Michael S."></TestimonialCard>
 </a>
 </section>
 */
+
+// ---------- Page copy and photo slots ----------
+
+const styleCards = [
+  {
+    name: "Raised Panel",
+    fit: "Classic and traditional homes",
+    img: "/photos/photos/new-door-raised-panel-newly-installed-garage-door.avif",
+    alt: "Raised panel garage door on a traditional home",
+    ph: "Raised-panel door on a traditional home. Full front shot.",
+  },
+  {
+    name: "Carriage House",
+    fit: "Colonial and craftsman homes",
+    img: "/photos/photos/new-door-carriage-house-newly-installed-garage-door.avif",
+    alt: "Carriage house style garage door with decorative hardware",
+    ph: "Carriage-house door with windows or decorative hardware. Close-up or front view.",
+  },
+  {
+    name: "Modern Contemporary",
+    fit: "Mid-century and modern homes",
+    img: "/photos/photos/new-door-modern-contemporary-newly-installed-garage-door.avif",
+    alt: "Modern contemporary garage door with glass panels",
+    ph: "Clean lines and a modern door. Aluminum and glass works well here.",
+  },
+  {
+    name: "Full-View Glass",
+    fit: "Bold, bright, and modern",
+    img: "/photos/photos/new-door-full-view-newly-installed-garage-door.avif",
+    alt: "Full-view glass garage door on a modern home",
+    ph: "Full-view glass door with plenty of natural light.",
+  },
+];
+
+const steps = [
+  {
+    n: "01",
+    title: "We come to you",
+    body: "Free visit at a time that works for you. We measure the opening, check the space around it, and talk through style, budget, and priorities.",
+    img: "/photos/photos/new-door-measuring-a-framed-garage-door-opening.avif",
+    alt: "Measuring a garage door opening before installation",
+    ph: "Measuring a garage opening, or a tape on the frame.",
+  },
+  {
+    n: "02",
+    title: "You choose",
+    body: "We show you samples, explain the differences, and give you a written quote. Take as much time as you need.",
+    img: "/photos/photos/new-door-couple-picking-out-style-and-colors.avif",
+    alt: "Reviewing garage door samples with a homeowner",
+    ph: "Door samples, a color board, or a homeowner looking at options.",
+  },
+  {
+    n: "03",
+    title: "We install it right",
+    body: "Usually one visit. We remove the old door, install and balance the new one, test everything, and clean up. We walk you through it before we leave.",
+    img: "/photos/photos/new-door-finished-installation.avif",
+    alt: "Technician installing a new garage door",
+    ph: "Install day, or the new door finished and closed.",
+  },
+];
+
+const reasons = [
+  {
+    title: "Measured right",
+    body: "Careful measuring and structure checks mean your door fits, runs smooth, and seals tight.",
+    icon: "gauge",
+  },
+  {
+    title: "Installed like it's our own home",
+    body: "Level, square, balanced, and built to last. A great door installed poorly performs terribly, so we don't cut corners.",
+    icon: "tools",
+  },
+  {
+    title: "Straight answers",
+    body: "We help you pick what fits your home and your budget. No pressure, no upselling.",
+    icon: "handshake",
+  },
+  {
+    title: "We leave it cleaner",
+    body: "Debris cleared, work area swept, packaging hauled away. Your home is treated with respect.",
+    icon: "sparkles",
+  },
+];
+
+const signs = [
+  "Dented, cracked, or damaged panels",
+  "Repairs that keep coming back",
+  "20+ years old",
+  "Rust, rot, or a worn bottom seal",
+  "Drafty, with high heating or cooling bills",
+  "Curb appeal that's fallen behind",
+  "Planning to sell",
+  "Noise that maintenance can't fix",
+];
+
+const includes = [
+  "Free on-site consultation and precise measuring",
+  "Old door, tracks, springs, and hardware removed and hauled away",
+  "New door, tracks, rollers, hinges, and bottom seal installed",
+  "Spring balancing for smooth, easy operation",
+  "Existing opener connected, or a new opener if you prefer",
+  "Full system test: operation, safety, seal, and lock",
+  "Complete cleanup, and a walkthrough before we leave",
+];
+
+const installPhoto = {
+  img: "/photos/photos/new-door-technician-cleaning-up-after-install.avif",
+  alt: "Garage swept clean with a new door in place",
+  ph: "Finished garage, swept clean, new door closed. Shows the clean-up promise.",
+};
+
+const wideShot = {
+  img: "/photos/photos/new-door-wide-angle-shot-from-street.avif",
+  alt: "Finished home with a new garage door",
+  ph: "Wide shot of a finished home with the new door. Driveway or street view, daylight.",
+};
 
 const content: Omit<ServicePageContent, 'schema'> = {
   title: title,
@@ -82,11 +206,12 @@ const content: Omit<ServicePageContent, 'schema'> = {
     href: "/services/new-door-installation"
   },
   hero: {
-    title: "New Garage Door Installation in Mt. Pleasant &amp; Central Michigan",
-    image: "/photos/newly-installed-garage-door.avif",
+    title: "New Garage Door Installation",
+    image: newDoorImg.src,
     imageAlt: "Professional new garage door installation in Mt. Pleasant, Michigan",
     paragraphs: [
-      "Your garage door is failing, damaged beyond repair, or just outdated and ugly. Maybe you want to boost your home's curb appeal before selling, or you're tired of a noisy, drafty door. Isabella Garage Door provides professional installation of quality residential garage doors throughout Mt. Pleasant, Alma, Clare, and all of Central Michigan."
+      "Fresh curb appeal. A quieter, warmer garage. Smooth operation for years.",
+      "Isabella Garage Door installs quality residential garage doors across Mt. Pleasant, Alma, Clare, and all of Central Michigan."
     ],
     callout: "<strong>Ready to transform your home's exterior?</strong> Call or text us for a free consultation and quote.",
     smsHref: "sms:+19895720303?&body=Hi%2C%20I'm%20interested%20in%20a%20new%20garage%20door."
@@ -119,56 +244,457 @@ const content: Omit<ServicePageContent, 'schema'> = {
       }
     ]
   },
+  testimonial: {
+    quote: "I highly recommend Isabella Garage Door! They were absolutely amazing to work with from start to finish. Communication was easy, they were punctual, and they got everything taken care of quickly and efficiently. The whole process was completely hassle-free, and their pricing was very reasonable. It’s so nice to find a company that’s reliable, professional, and easy to work with. I couldn’t be happier with the service and would definitely use them again. Thank you for such a great experience!",
+    author: "Bailey B."
+  },
   research: {
     heading: "Still researching garage doors?",
-    text: "We've written a comprehensive guide explaining why replacing your garage door is one of the highest ROI's you can do for your home.",
+    text: "We've written a guide on why a new garage door is one of the highest-return upgrades you can make for your home.",
     post: {
       image: "/photos/thumbnails/garage-door-replace-before-selling.webp",
       imageAlt: "Garage door buying guide",
       title: "Why replacing your door before you sell might make sense",
       titleHref: "/blog/should-you-replace-your-garage-door-before-selling-your-home",
       excerpt: "When preparing to sell your home, every improvement you make can impact buyer interest, curb appeal, and final sale price. One upgrade that often gets overlooked—but can deliver a surprising return—is replacing your garage door."
-    }
+    },
   },
   cta: {
     label: "Request Your Free Quote"
+  },
+  bookingCta: {
+    heading: "Ready for a door you'll love coming home to?",
+    body: "Book a free consultation. We'll measure, show you options, and give you a detailed quote with no pressure.",
+    primaryLabel: "Schedule Free Consultation",
+    primaryHref: "/contact",
+    primaryIcon: "calendar",
+    subText: "",
   },
   signoff: "Professional garage door installation done right, the first time, with expert guidance and quality craftsmanship that transforms your home."
 };
 ---
 
 <ServicePage {...content} schema={[installationSchema]}>
-  <ServiceSection heading={"Professional Installation You Can Trust"} image="/photos/fresh-garage-door-installation.webp" imageAlt="New garage door being installed on home">
+
+  <!-- 1. Intro -->
+  <ServiceSection heading={"Professional Installation You Can Trust"} eyebrow="Great Investment" image="/photos/fresh-garage-door-installation-2.avif" imageAlt="New garage door being installed on home">
     <p> A new garage door is one of the best investments you can make in your home—it boosts curb appeal, improves energy efficiency, and increases home value. But the quality of installation matters just as much as the door itself. </p>
     <p> We don't cut corners or rush through installations. Every door is precisely measured, expertly installed, properly balanced, and thoroughly tested before we leave. Your new door will operate smoothly, quietly, and safely for years to come. </p>
   </ServiceSection>
 
-  <ServiceSection heading={"Signs It's Time for a New Garage Door"} tone="sand">
-    <ul><li><strong>Door is severely damaged</strong> — dented panels, cracked sections, or structural damage beyond repair</li><li><strong>Constant repairs needed</strong> — you've fixed springs, cables, panels multiple times and it keeps breaking</li><li><strong>Door is 20+ years old</strong> — outdated safety features, poor energy efficiency, worn beyond reliable operation</li><li><strong>Rust and decay</strong> — visible rust holes, rotting wood, deteriorating bottom seal</li><li><strong>Poor energy efficiency</strong> — drafty garage, high heating/cooling costs, no insulation</li><li><strong>Safety concerns</strong> — lacks modern safety features like photo eye sensors or auto-reverse</li><li><strong>Curb appeal upgrade</strong> — outdated style, faded paint, doesn't match your home's aesthetic</li><li><strong>Preparing to sell</strong> — new garage door has one of the highest ROI of any home improvement (94% return)</li><li><strong>Excessive noise</strong> — loud grinding, scraping, or rattling that can't be fixed with maintenance</li></ul>
-    <p><strong>Bottom line:</strong> If your door is beyond reliable operation, makes your home look dated, or you're planning to sell—a new door is a smart investment. </p>
-  </ServiceSection>
+  <!-- 2. Highlights -->
+  <section class="section section--navy nd-stats" aria-label="Installation highlights">
+    <div class="container">
+      <ul class="nd-stats__grid reveal">
+        <li>
+          <span class="nd-stats__num">268%</span>
+          <p>Average cost recouped at resale for a garage door replacement, the top project in the 2025 Remodeling Cost vs. Value Report.*</p>
+        </li>
+        <li>
+          <span class="nd-stats__num">1 day</span>
+          <p>Most installs are finished in a single visit, from old door out to new door tested.</p>
+        </li>
+        <li>
+          <span class="nd-stats__num">Free</span>
+          <p>On-site consultation and measuring. No obligation and no pressure.</p>
+        </li>
+      </ul>
+      <p class="nd-note">*National average. Individual results vary by market. Source: Remodeling Magazine / Zonda 2025 Cost vs. Value Report.</p>
+    </div>
+  </section>
 
-  <ServiceSection heading={"Choosing the Right Garage Door for Your Home"}>
-    <p> Garage doors aren't one-size-fits-all. The right choice depends on your home's architecture, budget, garage use, and aesthetic preferences. Here's what we help you consider: </p>
-    <div><p><strong>Style &amp; Design</strong><br> Your garage door should complement your home's architecture. Traditional raised panel doors suit classic homes, carriage house designs work for colonial or craftsman styles, and modern contemporary doors fit mid-century or modern homes. We'll help you choose a style that enhances (not clashes with) your home's exterior.</p><p><strong>Insulation Level</strong><br> Single-layer (no insulation), double-layer (polystyrene insulation), or triple-layer (polyurethane sandwich construction). If your garage is attached to your home, shares a wall with living spaces, or you use it as a workshop, insulated doors save energy and reduce noise. Detached garages used only for storage can get by with basic doors.</p><p><strong>Material Options</strong><br> Steel (most popular—durable, low-maintenance, affordable), wood (beautiful but requires maintenance), wood composite (wood look without the upkeep), aluminum with glass (modern, contemporary look), or full-view glass (commercial/modern aesthetic). Each has different durability, maintenance, and cost characteristics.</p><p><strong>Windows &amp; Hardware</strong><br> Do you want windows for natural light? Windows come in various styles (square, arched, decorative) and glass types (clear, frosted, tinted). Decorative hardware (handles, hinges, clavos) adds visual interest and can transform a basic door into a custom look without custom pricing.</p><p><strong>Color &amp; Finish</strong><br> Match your home's trim, complement your siding, or make a bold statement. Most doors come in standard colors (white, almond, sandstone, brown) with custom colors available. Consider your home's overall color palette and neighborhood aesthetics.</p><p><strong>Durability &amp; Wind Rating</strong><br> Steel thickness (gauge) affects durability and dent resistance. Thicker steel = stronger door. Wind rating matters if you're in an area with severe weather. We'll recommend appropriate specifications for Michigan's climate and your garage's exposure.</p></div>
-    <p><strong>Overwhelmed by options?</strong> That's normal. We'll walk you through choices step-by-step based on your priorities, budget, and home. No pressure, no upselling—just honest guidance to help you make the right decision. </p>
-  </ServiceSection>
+  <!-- 3. Before & after -->
+  <section class="section" aria-labelledby="before-after-heading">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">Before &amp; after</span>
+        <h2 id="before-after-heading">Same home. A whole new first impression.</h2>
+      </header>
+      <BeforeAfterSlider
+        before="/photos/photos/new-door-installation-before.avif"
+        after="/photos/photos/new-door-installation-after.avif"
+        beforeAlt="Worn garage door in Mt. Pleasant"
+        afterAlt="New garage door in Mt. Pleasant"
+        beforeLabel="Old door"
+        afterLabel="New door"
+        start={48}
+        aspect="16 / 9"
+      />
+    </div>
+  </section>
 
-  <ServiceSection heading={"What's Included in Our Installation"} tone="sand">
-    <ul><li><strong>Free on-site consultation and measuring</strong> — we come to your home, take precise measurements, and discuss your options</li><li><strong>Help choosing the right door</strong> — style, material, insulation, color, windows, hardware recommendations</li><li><strong>Complete removal of old door</strong> — old door, tracks, springs, hardware taken down and hauled away</li><li><strong>Professional installation</strong> — new door panels, tracks, rollers, hinges, bottom seal installed precisely</li><li><strong>Spring balancing and calibration</strong> — door properly balanced for smooth, easy operation and long spring life</li><li><strong>Safety sensor installation</strong> — photo eye sensors mounted and aligned for proper auto-reverse function</li><li><strong>Opener connection</strong> — existing opener reconnected to new door (or new opener installation if needed)</li><li><strong>Full system testing</strong> — door operation, safety features, weather seal, lock mechanism all tested</li><li><strong>Complete cleanup</strong> — all debris removed, work area swept clean, packaging hauled away</li><li><strong>Operation walkthrough</strong> — we show you how to use manual release, lock, and maintain your new door</li></ul>
-    <p> We handle everything from start to finish. You don't lift a finger except to approve the door choice and write the check. </p>
-  </ServiceSection>
+  <!-- 4. Styles -->
+  <section class="section section--sand" aria-labelledby="styles-heading">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">Find your look</span>
+        <h2 id="styles-heading">A door that belongs on your home</h2>
+        <p>Every style comes in a range of materials, colors, and windows. We'll match the door to your home's architecture and your taste.</p>
+      </header>
+      <div class="nd-styles">
+        {styleCards.map((style) => (
+          <article class="card nd-style reveal">
+            {style.img ? (
+              <img class="nd-img" src={style.img} alt={style.alt} loading="lazy" />
+            ) : (
+              <div class="nd-ph"><strong>Photo to add</strong>{style.ph}</div>
+            )}
+            <div class="nd-style__body">
+              <h3>{style.name}</h3>
+              <p>{style.fit}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <ServiceSection heading={"Our Installation Process"}>
-    <div><p><strong>📐 Step 1: Free Consultation &amp; Measuring</strong><br> We come to your home at a time that works for you. We measure your garage opening, check the header room and side room, assess any structural considerations, and discuss your style preferences, budget, and priorities. No obligation, no pressure.</p><p><strong>📋 Step 2: Door Selection &amp; Quote</strong><br> Based on our discussion, we provide detailed recommendations and a written quote. We'll show you door samples, explain the differences between options, and help you make an informed decision. Take as much time as you need—we're not pushy.</p><p><strong>📅 Step 3: Scheduling Installation</strong><br> Once you approve the quote, we order your door. Once the door arrives, we give you a specific installation date and time window, and we actually show up when we say we will.</p><p><strong>🔧 Step 4: Installation Day</strong><br> We arrive on time with all necessary equipment and materials. We remove your old door, install your new door and test everything, and clean up completely. Most installations are completed in one day.</p><p><strong>✅ Step 5: Final Walkthrough</strong><br> Before we leave, we walk you through your new door's operation, show you how to use the manual release and lock, provide maintenance tips, and answer any questions. We don't leave until you're completely satisfied.</p></div>
-  </ServiceSection>
+  <!-- 5. How it works -->
+  <section class="section section--white" aria-labelledby="steps-heading">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2 id="steps-heading">Three steps. No runaround.</h2>
+      </header>
+      <ol class="nd-steps">
+        {steps.map((step) => (
+          <li class="nd-step reveal">
+            {step.img ? (
+              <img class="nd-img" src={step.img} alt={step.alt} loading="lazy" />
+            ) : (
+              <div class="nd-ph"><strong>Photo to add</strong>{step.ph}</div>
+            )}
+            <span class="nd-step__num">{step.n}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
-  <ServiceHighlights heading={"Why Homeowners Choose Us for Door Installation"} items={[{"title":"Honest, Pressure-Free Guidance","body":"<p> We help you select the door that fits your home’s style and your budget. Our goal is to provide the best value for your investment. </p>"},{"title":"Precise Measurements = Perfect Fit","body":"<p> We measure carefully and account for all structural variables. Your door will fit properly, operate smoothly, and seal tightly. </p>"},{"title":"Expert Installation Matters","body":"<p> A great door installed poorly performs terribly. A good door installed expertly performs great. We install every door as if it were going on our own home— level, square, balanced, and built to last. </p>"},{"title":"Respect for Your Home","body":"<p> We clean up our debris and leave your garage cleaner than we found it. Your home is respected like it's our own. </p>"},{"title":"Local, Accountable Service","body":"<p> We're not a national franchise or subcontracted crew. We're local, we'll be here next year if you need us. </p>"}]} tone="sand" />
+  <!-- 6. Standards -->
+  <ServiceHighlights
+    heading="Done the way we'd want our own home done"
+    eyebrow="Our standards"
+    items={reasons.map((r) => ({ title: r.title, body: `<p>${r.body}</p>`, icon: r.icon }))}
+  />
 
-  <Fragment slot="after-faq">
-    <ServiceSection heading={"Ready to Transform Your Home's Curb Appeal?"} tone="sand">
-      <p>Let's talk about your new garage door. We'll come to your home, take measurements, show you options, and provide a detailed quote—all at no cost and with zero pressure. Schedule your free consultation today.</p>
-      <p><a href="/contact" class="btn btn--primary">Schedule Free Consultation</a></p>
-    </ServiceSection>
-  </Fragment>
+  <!-- 7. Pull quote highlight -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="highlight reveal">
+        <Icon name="handshake" class="highlight__icon" size="2rem" />
+        <p>We do it right, or we make it right. <strong>Every time.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Wide photo -->
+  <section class="nd-wide" aria-label="Finished installation">
+    {wideShot.img ? (
+      <img class="nd-img" src={wideShot.img} alt={wideShot.alt} loading="lazy" />
+    ) : (
+      <div class="nd-ph"><strong>Photo to add</strong>{wideShot.ph}</div>
+    )}
+  </section>
+
+  <!-- 9. Is it time? -->
+  <section class="section section--sand" aria-labelledby="signs-heading">
+    <div class="container container--narrow">
+      <header class="section-head reveal">
+        <span class="eyebrow">Know the signs</span>
+        <h2 id="signs-heading">Is it time for a new door?</h2>
+        <p>If any of these sound familiar, your door is telling you something.</p>
+      </header>
+      <ul class="nd-chips reveal">
+        {signs.map((sign) => (
+          <li class="chip">{sign}</li>
+        ))}
+      </ul>
+      <p class="nd-bottomline reveal"><strong>Bottom line:</strong> If your door is past reliable repair, makes your home look dated, or you're planning to sell, a new door is a smart move.</p>
+    </div>
+  </section>
+
+  <!-- 10. What's included -->
+  <section class="section" aria-labelledby="included-heading">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <span class="eyebrow">What's included</span>
+          <h2 id="included-heading">We handle the whole job.</h2>
+          <p class="lead">You don't lift a finger except to approve the door and write the check.</p>
+          <ul class="check-list nd-checks">
+            {includes.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <div class="nd-cta-row">
+            <a href="/contact" class="btn btn--primary">Schedule Free Consultation</a>
+            <a href="tel:+19895720303" class="btn btn--outline">Call 989-572-0303</a>
+          </div>
+        </div>
+        <div class="reveal">
+          {installPhoto.img ? (
+            <img class="nd-img" src={installPhoto.img} alt={installPhoto.alt} loading="lazy" />
+          ) : (
+            <div class="nd-ph"><strong>Photo to add</strong>{installPhoto.ph}</div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
 </ServicePage>
+
+<style>
+  /* ---------- Photos ---------- */
+  .nd-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .nd-ph {
+    display: grid;
+    place-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: var(--space-6);
+    border: 2px dashed var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--sand);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+
+  .nd-ph strong {
+    color: var(--bronze-700);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Highlights (stats) ---------- */
+  .nd-stats__grid {
+    display: grid;
+    gap: var(--space-10);
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  @media (min-width: 760px) {
+    .nd-stats__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .nd-stats__num {
+    display: block;
+    color: var(--bronze-200);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 1.5rem + 1.5vw, 2.8rem);
+    line-height: 1;
+  }
+
+  .nd-stats__grid p {
+    max-width: 28ch;
+    margin: var(--space-3) auto 0;
+  }
+
+  .nd-note {
+    margin-top: var(--space-10);
+    color: rgb(255 255 255 / 0.6);
+    font-size: var(--text-xs);
+    text-align: center;
+  }
+
+  /* ---------- Styles ---------- */
+  .nd-styles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 900px) {
+    .nd-styles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .nd-styles > * {
+    min-width: 0;
+  }
+
+  .nd-style {
+    padding: 0;
+    overflow: hidden;
+    transition:
+      transform var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease);
+  }
+
+  .nd-style:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+  }
+
+  .nd-style > * + * {
+    margin-top: 0;
+  }
+
+  .nd-style .nd-img,
+  .nd-style .nd-ph {
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .nd-style__body {
+    padding: var(--space-5) var(--space-6) var(--space-6);
+  }
+
+  .nd-style__body h3 {
+    margin-bottom: var(--space-2);
+  }
+
+  /* ---------- Steps ---------- */
+  .nd-steps {
+    display: grid;
+    gap: var(--space-10);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 900px) {
+    .nd-steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .nd-step .nd-img,
+  .nd-step .nd-ph {
+    aspect-ratio: 16 / 9;
+    margin-bottom: var(--space-5);
+  }
+
+  .nd-step__num {
+    display: block;
+    margin-top: var(--space-5);
+    color: var(--bronze-600);
+    font-family: var(--font-heading);
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+
+  .nd-step h3 {
+    margin-top: var(--space-2);
+  }
+
+  .nd-step p {
+    margin-top: var(--space-2);
+    color: var(--text);
+  }
+
+  /* ---------- Wide photo ---------- */
+  .nd-wide .nd-img,
+  .nd-wide .nd-ph {
+    aspect-ratio: 21 / 9;
+    border-radius: 0;
+    border-inline: 0;
+  }
+
+  @media (max-width: 699px) {
+    .nd-wide .nd-img,
+    .nd-wide .nd-ph {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* ---------- Signs ---------- */
+  .nd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .nd-chips .chip {
+    padding: 0.55rem 1.05rem;
+    font-size: var(--text-base);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nd-bottomline {
+    max-width: 60ch;
+    margin: var(--space-10) auto 0;
+    font-size: var(--text-lg);
+    text-align: center;
+  }
+
+  /* ---------- Included ---------- */
+  .nd-checks {
+    margin-top: var(--space-8);
+  }
+
+  .nd-checks li {
+    color: var(--text);
+  }
+
+  .nd-checks li::before {
+    content: "";
+    flex: 0 0 0.6rem;
+    height: 0.6rem;
+    margin-top: 0.5em;
+    border-radius: 50%;
+    background: var(--bronze-600);
+  }
+
+  .nd-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  /* ---------- Pull quote highlight ---------- */
+  .highlight {
+    max-width: 62rem;
+    margin-inline: auto;
+    padding: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border: 1px solid var(--bronze);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(circle at 0% 0%, rgb(255 255 255 / 0.1), transparent 60%),
+      linear-gradient(150deg, var(--navy), var(--navy-800));
+    box-shadow: var(--shadow-lg);
+    color: rgb(255 255 255 / 0.9);
+    text-align: center;
+  }
+
+  .highlight :global(.highlight__icon) {
+    margin: 0 auto var(--space-4);
+    color: var(--bronze-300);
+  }
+
+  .highlight p {
+    font-family: var(--font-heading);
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+    line-height: 1.7;
+  }
+
+  .highlight strong {
+    color: var(--bronze-300);
+    font-weight: 600;
+  }
+</style>

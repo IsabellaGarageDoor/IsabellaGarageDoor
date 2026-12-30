@@ -11,7 +11,7 @@ import PageHero from '../components/ui/PageHero.astro';
 import TrustBadges from '../components/TrustBadges.astro';
 import Faq from '../components/ui/Faq.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
-import BookingCta from '../components/BookingCta.astro';
+import BookingCta, { type Props as BookingCtaProps } from '../components/BookingCta.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import ResearchCard, { type ResearchPost } from '../components/services/ResearchCard.astro';
 import Icon from '../components/ui/Icon.astro';
@@ -43,6 +43,8 @@ export interface ServicePageContent {
   cta: { label: string; icon?: string };
   /** Line in the closing sign-off under the business name */
   signoff: string;
+  /** Booking band copy. Omit for the default repair wording, pass false to hide it. */
+  bookingCta?: Partial<BookingCtaProps> | false;
 }
 
 const c = Astro.props as ServicePageContent;
@@ -88,7 +90,7 @@ const [firstParagraph, ...moreParagraphs] = c.hero.paragraphs;
 
   <slot name="after-faq" />
 
-  <BookingCta />
+   {c.bookingCta !== false && <BookingCta {...(c.bookingCta ?? {})} />}
 
   {c.research ? (
     <section class="section">

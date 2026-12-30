@@ -1,29 +1,60 @@
 ---
 // "Ready to Get Your Door Fixed?" call-to-action band.
+// With no props it shows the default repair wording.
+// Pass `city` on city pages, or override any text/button per page.
 import Icon from './ui/Icon.astro';
 import { site, telHref } from '../config/site';
+
+interface Props {
+  city?: string;
+  heading?: string;
+  body?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  primaryIcon?: 'calendar' | 'phone';
+  subText?: string; // pass "" to hide the line under the buttons
+}
+
+const {
+  city,
+  heading,
+  body,
+  primaryLabel = 'Schedule Service Online',
+  primaryHref = '/booking#book-online',
+  primaryIcon = 'calendar',
+  subText = 'Need help today? Call or text for an immediate response.',
+} = Astro.props;
+
+const defaultHeading = city
+  ? `Need Garage Door Service in ${city}?`
+  : 'Ready to Get Your Door Fixed?';
+
+const defaultBody = city
+  ? `Book a service call in ${city} online in minutes. Pick a time that works for you and we'll take care of the rest. Most repairs are completed the same visit.`
+  : "Book a service call online in minutes — pick a time that works for you and we'll take care of the rest. Most repairs are completed the same visit.";
+
+const finalHeading = heading ?? defaultHeading;
+const finalBody = body ?? defaultBody;
 ---
 
 <section class="booking-cta">
   <div class="container booking-cta__inner reveal">
     <div class="booking-cta__text">
-      <h2>Ready to Get Your Door Fixed?</h2>
-      <p>
-        Book a service call online in minutes — pick a time that works for you and we'll take
-        care of the rest. Most repairs are completed the same visit.
-      </p>
+      <h2>{finalHeading}</h2>
+      <p>{finalBody}</p>
     </div>
     <div class="booking-cta__actions">
-      <a href="/booking#book-online" class="btn btn--primary btn--lg">
-        <Icon name="calendar" /> Schedule Service Online
+      <a href={primaryHref} class="btn btn--primary btn--lg">
+        <Icon name={primaryIcon} /> {primaryLabel}
       </a>
       <a href={telHref} class="btn btn--outline-light btn--lg">
         <Icon name="phone" /> Call {site.phone.display}
       </a>
-      <p class="booking-cta__sub">Need help today? Call or text for an immediate response.</p>
+      {subText && <p class="booking-cta__sub">{subText}</p>}
     </div>
   </div>
 </section>
+
 
 <style>
   .booking-cta {
